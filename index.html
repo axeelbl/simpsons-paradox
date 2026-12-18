@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Una historia con datos reales de dos hoteles sobre cómo una media correcta puede llevar a una mala decisión: la paradoja de Simpson.">
+
+    <title>La trampa del promedio | Axel Berral López</title>
+    <link rel="icon" type="image/png" href="imagenes/favicon.png">
+    <meta name="theme-color" content="#FFD90F">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <a class="skip" href="#introduccion">Saltar a la historia</a>
+
+    <!-- PORTADA -->
+
+    <header class="hero">
+        <div class="hero-text">
+            <h1>La trampa del promedio</h1>
+
+            <p class="subtitle">
+                La historia de cómo el señor Burns estuvo a punto de tomar una
+                mala decisión con una media bien calculada.
+            </p>
+
+            <a href="#introduccion" class="button">Comenzar la historia</a>
+
+            <p class="author">
+                Axel Berral López<br>
+                Visualización de Datos, PEC 3 · UOC · 2026
+            </p>
+        </div>
+
+        <img src="imagenes/02-decision.png" width="839" height="834"
+             alt="El señor Burns juntando las manos con una sonrisa maliciosa">
+    </header>
+
+
+    <!-- NAVEGACIÓN -->
+
+    <nav class="nav" aria-label="Capítulos de la historia">
+        <div class="nav-links">
+            <a href="#introduccion">El encargo</a>
+            <a href="#comparacion">La sorpresa</a>
+            <a href="#distribucion">La causa</a>
+            <a href="#simulacion">El simulador</a>
+            <a href="#conclusion">La decisión</a>
+        </div>
+        <div class="progress" id="progreso"></div>
+    </nav>
+
+
+    <main id="storytelling">
+
+        <!-- 1. EL ENCARGO -->
+
+        <section id="introduccion" class="chapter">
+            <p class="chapter-label">Capítulo 1</p>
+            <h2>Dos hoteles. Una sola campaña.</h2>
+
+            <div class="story">
+                <p>
+                    Un buen día, el señor Burns se cansó de ganar dinero solo con
+                    su central nuclear y compró dos hoteles en Portugal: uno en
+                    la ciudad de Lisboa y otro en las playas del Algarve.
+                </p>
+                <p>
+                    Quería llenarlos, pero solo pensaba pagar una campaña de
+                    publicidad. Así que llamó a su fiel Smithers.
+                </p>
+            </div>
+
+            <figure>
+                <img src="imagenes/01-introduccion.png" width="960" height="720"
+                     alt="Burns firma documentos en su despacho mientras Smithers le habla">
+                <figcaption>Historia ficticia. Datos reales.</figcaption>
+            </figure>
+
+            <div class="talk">
+                <p class="burns"><b>Sr. Burns</b> Smithers, averigüe qué clientes me dejan más dinero por reserva.</p>
+                <p class="smithers"><b>Smithers</b> Enseguida, señor. Compararé las reservas con menores y los grupos de adultos.</p>
+            </div>
+
+            <div class="story">
+                <p>
+                    Smithers reunió 9.588 reservas de los dos hoteles, calculó
+                    cuánto dejaba de media cada grupo y le llevó el resultado.
+                </p>
+            </div>
+
+            <div class="chart">
+                <h3>Las reservas con menores ganan por 9,60 €</h3>
+                <p class="chart-sub">Importe medio por reserva, los dos hoteles juntos</p>
+                <div id="grafico-global"></div>
+                <p class="chart-note">
+                    Grupos de adultos: tres o cuatro adultos sin menores.
+                </p>
+            </div>
+
+            <div class="talk">
+                <p class="burns"><b>Sr. Burns</b> ¡Magnífico! Destinaremos toda nuestra publicidad a las familias. ¿Para qué seguir analizando los datos?</p>
+            </div>
+
+            <div class="decision">
+                <h3>¿Y tú? ¿A quién dirigirías la campaña?</h3>
+
+                <div class="decision-buttons">
+                    <button type="button" class="choice" data-choice="conMenores">
+                        Reservas con menores
+                    </button>
+                    <button type="button" class="choice" data-choice="soloAdultos">
+                        Grupos de adultos
+                    </button>
+                </div>
+
+                <p id="decision-resultado" aria-live="polite"></p>
+
+                <a href="#comparacion" id="continuar" class="button" hidden>Seguir</a>
+            </div>
+        </section>
+
+
+        <!-- 2. LA SORPRESA -->
+
+        <section id="comparacion" class="chapter">
+            <p class="chapter-label">Capítulo 2</p>
+            <h2>Algo no encaja.</h2>
+
+            <div class="story">
+                <p>
+                    Burns ya buscaba el talonario, pero Smithers no estaba
+                    tranquilo. Un hotel de ciudad y uno de playa no se parecen
+                    en nada, y él los había metido en el mismo saco.
+                </p>
+                <p>
+                    Aquella noche repitió las cuentas con las mismas reservas,
+                    esta vez hotel por hotel.
+                </p>
+            </div>
+
+            <figure>
+                <img src="imagenes/03-sorpresa.png" width="768" height="516"
+                     alt="Burns discute con Smithers, que toma notas con cara de preocupación">
+            </figure>
+
+            <div class="talk">
+                <p class="smithers"><b>Smithers</b> Señor Burns, creo que hemos mezclado cosas que no debíamos mezclar…</p>
+            </div>
+
+            <h3 class="reveal">Por separado, ganan los adultos. En los dos hoteles.</h3>
+
+            <div class="chart-grid">
+                <article class="chart">
+                    <h3>Lisboa</h3>
+                    <p class="big">+28 €</p>
+                    <p class="chart-sub">a favor de los adultos</p>
+                    <div id="grafico-lisboa"></div>
+                </article>
+
+                <article class="chart">
+                    <h3>Algarve</h3>
+                    <p class="big">+79 €</p>
+                    <p class="chart-sub">a favor de los adultos</p>
+                    <div id="grafico-algarve"></div>
+                </article>
+            </div>
+
+            <div class="talk">
+                <p class="burns"><b>Sr. Burns</b> ¡Imposible! ¿Ganan en cada hotel y pierden en el total? ¡Ha calculado mal!</p>
+                <p class="smithers"><b>Smithers</b> Lo he revisado, señor. Todas las cuentas están bien.</p>
+            </div>
+
+            <button type="button" class="choice" id="perros">Soltar a los perros</button>
+        </section>
+
+
+        <!-- 3. LA CAUSA -->
+
+        <section id="distribucion" class="chapter">
+            <p class="chapter-label">Capítulo 3</p>
+            <h2>El truco está en el reparto.</h2>
+
+            <div class="story">
+                <p>
+                    Smithers encontró la respuesta al mirar a qué hotel iba cada
+                    grupo. Había dos pistas.
+                </p>
+                <p>
+                    <strong>La primera: el Algarve es más caro.</strong> Allí
+                    los dos grupos dejan, de media, entre 247 y 298 € más por
+                    reserva que en Lisboa.
+                </p>
+                <p>
+                    <strong>La segunda: las reservas con menores van más al
+                    Algarve.</strong> Son casi 43 de cada 100, frente a solo 23 de
+                    cada 100 en los grupos de adultos.
+                </p>
+            </div>
+
+            <div class="chart">
+                <h3>¿A qué hotel va cada grupo?</h3>
+
+                <div class="legend">
+                    <span><i class="dot city"></i> Lisboa</span>
+                    <span><i class="dot resort"></i> Algarve</span>
+                </div>
+
+                <div id="grafico-distribucion"></div>
+
+                <details class="more">
+                    <summary>Ver el cálculo</summary>
+                    <div id="calculo" class="calc"></div>
+                </details>
+            </div>
+
+            <div class="story">
+                <p>
+                    Por eso su media sube al juntarlo todo. No es que las reservas
+                    con menores dejen más dinero en cada hotel: es que una parte
+                    mayor de ellas está en el hotel caro.
+                </p>
+            </div>
+        </section>
+
+        <aside class="concept">
+            <div>
+                <div>
+                    <h2>Y esto tiene nombre: la paradoja de Simpson.</h2>
+                    <p>
+                        Lo que vemos en cada grupo por separado puede darse la
+                        vuelta cuando juntamos los datos. El nombre viene del
+                        estadístico Edward H. Simpson, no de Homer.
+                    </p>
+                </div>
+
+                <figure>
+                    <img src="imagenes/05-edward-simpson.jpg" width="308" height="324"
+                         alt="Retrato en blanco y negro de Edward H. Simpson el día de su graduación">
+                    <figcaption>Edward H. Simpson, Belfast, 1942</figcaption>
+                </figure>
+            </div>
+        </aside>
+
+
+        <!-- 4. SIMULADOR -->
+
+        <section id="simulacion" class="chapter">
+            <p class="chapter-label">Capítulo 4</p>
+            <h2>Burns quiere pruebas.</h2>
+
+            <div class="talk">
+                <p class="burns"><b>Sr. Burns</b> ¿Y si los dos grupos fueran por igual a cada hotel?</p>
+                <p class="smithers"><b>Smithers</b> Compruébelo usted mismo, señor. Pulse «Mismo reparto».</p>
+            </div>
+
+            <div class="story">
+                <p>
+                    Cada punto es la media de un grupo. Cuanto más a la derecha,
+                    más reservas tiene en el Algarve. Iguala el reparto, mueve el
+                    control y mira quién gana.
+                </p>
+            </div>
+
+            <div id="simulador" class="chart"></div>
+
+            <div class="story">
+                <p>
+                    Los precios no han cambiado, solo el reparto. Y con el mismo
+                    reparto, sea cual sea, los adultos siempre quedan por delante.
+                </p>
+            </div>
+        </section>
+
+
+        <!-- 5. LA DECISIÓN -->
+
+        <section id="conclusion" class="chapter">
+            <p class="chapter-label">Capítulo 5</p>
+            <h2>Burns guarda el talonario.</h2>
+
+            <div class="story">
+                <p>
+                    El señor Burns había estado a punto de gastarse una fortuna por
+                    culpa de una media que era correcta, pero no contaba toda la
+                    historia.
+                </p>
+            </div>
+
+            <figure>
+                <img src="imagenes/04-final.png" width="960" height="720"
+                     alt="Burns, abatido, se apoya en la mesa junto a Smithers">
+            </figure>
+
+            <div class="talk">
+                <p class="burns"><b>Sr. Burns</b> Entonces, ¿toda la publicidad a los adultos?</p>
+                <p class="smithers"><b>Smithers</b> Tampoco, señor. Antes de invertir, yo haría tres cosas.</p>
+            </div>
+
+            <ul class="advice">
+                <li><strong>Separa los hoteles.</strong> Cada uno tiene sus precios y sus clientes, así que merece su propia decisión.</li>
+                <li><strong>Mira también el total.</strong> Los adultos dejan más por reserva, pero las reservas con menores suman más: 3,3 millones de euros frente a 2,1.</li>
+                <li><strong>Añade los costes.</strong> No sabemos cuánto cuesta cada estancia, e ingresar más no siempre es ganar más.</li>
+            </ul>
+
+            <div class="chart">
+                <h3>¿Pasa siempre? No.</h3>
+                <p class="chart-sub">
+                    Smithers hizo más pruebas. La paradoja se repite en 2016, pero
+                    desaparece con la mediana y al comparar solo reservas de tres
+                    huéspedes. Otra razón para no fiarse de un único cálculo.
+                </p>
+
+                <details class="more">
+                    <summary>Ver las cuatro pruebas</summary>
+                    <div class="table-wrap">
+                        <table id="tabla-pruebas"></table>
+                    </div>
+                    <p class="chart-note">
+                        Importe por reserva con los dos hoteles juntos. Por separado,
+                        los adultos ganan en ambos hoteles en las cuatro pruebas.
+                    </p>
+                </details>
+            </div>
+
+
+            <div class="moral">
+                <p>Y la moraleja es…</p>
+                <h2>Antes de confiar en un promedio, pregúntate qué esconde.</h2>
+            </div>
+
+
+            <!-- METODOLOGÍA -->
+
+            <details class="methodology">
+                <summary>Metodología y limitaciones</summary>
+
+                <h3>Conjunto de datos</h3>
+
+                <p>
+                    Hotel Bookings, proporcionado en la PEC 3 de
+                    Visualización de Datos de la UOC.
+                </p>
+
+                <p>
+                    Periodo de llegadas comprendido entre el 1 de julio
+                    de 2015 y el 31 de agosto de 2017.
+                </p>
+
+                <ul>
+                    <li>119.390 registros originales.</li>
+                    <li>117.395 registros después de la limpieza.</li>
+                    <li>73.386 estancias completadas tras la limpieza.</li>
+                    <li>73.227 reservas válidas para el análisis del importe.</li>
+                    <li>9.588 reservas de los dos segmentos comparados.</li>
+                </ul>
+
+
+                <h3>Definición de los segmentos</h3>
+
+                <ul>
+                    <li>
+                        Reservas con menores: al menos un adulto y un
+                        niño o bebé.
+                    </li>
+
+                    <li>
+                        Grupos de adultos: tres o cuatro adultos sin
+                        niños ni bebés, según los filtros aplicados.
+                    </li>
+                </ul>
+
+
+                <h3>Indicador económico</h3>
+
+                <p class="formula">
+                    Importe estimado = ADR × número de noches
+                </p>
+
+                <p>
+                    Este indicador estima el importe del alojamiento
+                    asociado a cada reserva. No incluye los costes
+                    operativos ni permite calcular el beneficio real.
+                </p>
+
+
+                <h3>Comprobaciones adicionales</h3>
+
+                <p>
+                    Para comprobar si este resultado se mantenía en diferentes
+                    situaciones, realicé tres pruebas adicionales.
+                </p>
+
+                <p>
+                    En primer lugar, analicé únicamente las reservas del
+                    año 2016, ya que es el único año completo del conjunto
+                    de datos. En este caso, se volvió a observar la misma
+                    paradoja. Las reservas con menores presentaban un
+                    importe medio global de 507,73 €, frente a los
+                    502,00 € de los grupos de adultos, aunque estos últimos
+                    seguían presentando un importe medio superior en cada
+                    hotel por separado.
+                </p>
+
+                <p>
+                    Posteriormente, utilicé la mediana en lugar de la media
+                    para comprobar si la elección de la medida estadística
+                    influía en los resultados. En este caso, la contradicción
+                    desapareció, ya que los grupos de adultos presentaban
+                    una mediana global de 469,20 €, frente a los 438,30 €
+                    de las reservas con menores.
+                </p>
+
+                <p>
+                    Por último, realicé una comparación utilizando únicamente
+                    reservas de exactamente tres huéspedes, con el objetivo
+                    de comparar grupos del mismo tamaño. En este caso, los
+                    grupos de adultos obtuvieron un importe medio global
+                    de 558,09 €, frente a los 513,97 € de las reservas con
+                    menores. Por lo tanto, la paradoja también desapareció.
+                </p>
+
+                <p>
+                    Estas comprobaciones permiten ver que el resultado depende
+                    tanto de la distribución de los datos como de los filtros
+                    y las medidas estadísticas que utilizamos. Por ello, es
+                    importante no generalizar las conclusiones obtenidas
+                    a partir del análisis inicial.
+                </p>
+
+
+                <h3>Limitaciones</h3>
+
+                <p>
+                    Una de las principales limitaciones de este análisis es
+                    que los datos corresponden únicamente a dos hoteles de
+                    Portugal durante un periodo concreto, entre 2015 y 2017.
+                    Por lo tanto, los resultados obtenidos no tienen por qué
+                    ser representativos de otros hoteles o de la situación
+                    actual del sector hotelero.
+                </p>
+
+                <p>
+                    Además, durante el proceso de limpieza se han aplicado
+                    diferentes filtros que pueden influir en los resultados
+                    finales. También hay que tener en cuenta que el importe
+                    calculado por reserva es una estimación que no contempla
+                    los costes asociados a cada estancia, por lo que no podemos
+                    determinar qué segmento de clientes es realmente más rentable.
+                </p>
+
+                <p>
+                    Finalmente, este análisis permite identificar relaciones
+                    entre diferentes variables, pero no establecer relaciones
+                    de causalidad ni asegurar que una determinada estrategia
+                    comercial vaya a generar mejores resultados en el futuro.
+                </p>
+
+
+                <h3>Fuente y herramienta</h3>
+
+                <p>
+                    Análisis realizado mediante R y RStudio.
+                    Visualización web con HTML, CSS y JavaScript.
+                </p>
+
+                <p>
+                    Imágenes de Los Simpson utilizadas como apoyo a una
+                    historia ficticia. Consulta las
+                    <a href="imagenes/FUENTES.txt">fuentes de las imágenes</a>.
+                </p>
+
+
+                <h3>Bibliografía</h3>
+
+                <p>
+                    Antonio, N., de Almeida, A., &amp; Nunes, L. (2019).
+                    Hotel booking demand datasets.
+                    <em>Data in Brief, 22</em>, 41-49.
+                    <a href="https://doi.org/10.1016/j.dib.2018.11.126"
+                       target="_blank"
+                       rel="noopener noreferrer">
+                        https://doi.org/10.1016/j.dib.2018.11.126
+                    </a>
+                </p>
+
+                <p>
+                    Materiales docentes de la asignatura Visualización
+                    de Datos. Máster universitario en Ciencia de Datos.
+                    Universitat Oberta de Catalunya (UOC).
+                </p>
+
+
+                <h3>Uso de inteligencia artificial</h3>
+
+                <p>
+                    Durante la realización de esta actividad he utilizado
+                    ChatGPT, de OpenAI, en la construcción del storytelling, 
+                    la revisión del código y la redacción de los contenidos.
+                </p>
+
+                <p>
+                    El uso de esta herramienta ha servido como apoyo durante
+                    las diferentes fases del trabajo, tanto en la parte técnica
+                    como en la presentación y comunicación de los resultados.
+                </p>
+
+            </details>
+        </section>
+    </main>
+
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+        <p>Axel Berral López · Máster universitario en Ciencia de Datos</p>
+        <p>Universitat Oberta de Catalunya · PEC 3 · 2026</p>
+        <p>Proyecto académico sin afiliación oficial con Los Simpson.</p>
+    </footer>
+
+    <div id="tooltip" hidden></div>
+
+    <script src="pec3-datos.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
